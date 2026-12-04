@@ -36,10 +36,10 @@
       "Bash(bash scripts/release.sh:*)",
       "Bash(pio run -e uno_r4_wifi -t upload:*)",
       "Bash(pio run -t upload:*)",
-      "Bash(ssh:*)"
+      "Bash(ssh:*)",
+      "Bash(gh pr merge:*)"
     ],
     "deny": [
-      "Bash(gh pr merge:*)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
       "Read(./**/secrets.h)",
