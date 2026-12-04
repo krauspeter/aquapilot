@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      firmware: ${{ steps.filter.outputs.firmware }}
+      infra: ${{ steps.filter.outputs.infra }}
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            firmware: ['firmware/**', '.github/workflows/ci.yml']
+            infra: ['infra/**', 'scripts/**', '.github/workflows/ci.yml']
+            docs: ['**/*.md', '.markdownlint.yaml', '.github/workflows/ci.yml']
+      # Läuft bei jedem PR, weil es fast nichts kostet
+      - name: Version einheitlich und Changelog passend
+        run: bash scripts/check-version.sh
+
+  firmware:
+    needs: changes
+    if: needs.changes.outputs.firmware == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: firmware } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - run: pip install platformio
+      - name: Unit-Tests der Kernlogik (nativ)
+        run: pio test -e native
+      - name: Firmware bauen (Uno R4 WiFi)
+        run: |
+          cp include/secrets.example.h include/secrets.h
+          pio run -e uno_r4_wifi
+      - name: Statische Analyse (cppcheck)
+        run: pio check -e uno_r4_wifi --skip-packages --fail-on-defect=high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-uno_r4_wifi
+          path: |
+            firmware/.pio/build/uno_r4_wifi/firmware.bin
+            firmware/.pio/build/uno_r4_wifi/firmware.hex
+
+  infra:
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Mosquitto und Home Assistant laufen aus dem Repo heimserver (ADR-0004).
+      # Hier liegen nur das HA-Paket und die Skripte.
+      - name: Skripte prüfen (shellcheck)
+        run: shellcheck --severity=warning scripts/*.sh
+      - name: YAML der Home-Assistant-Konfiguration lesbar
+        run: |
+          pip install pyyaml
+          python - <<'PY'
+          import pathlib, yaml
+          class L(yaml.SafeLoader): pass
+          # HA-eigene Tags wie !secret oder !include nur durchreichen
+          L.add_multi_constructor('!', lambda loader, suffix, node: None)
+          for p in pathlib.Path('infra/ha').rglob('*.yaml'):
+              yaml.load(p.read_text(encoding='utf-8'), Loader=L)
+              print('✓', p)
+          PY
+
+  docs:
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: '**/*.md'
+      - name: Links innerhalb des Repos
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --include-fragments=false './**/*.md'
+          fail: true
+
+  # Pflicht-Check für main: grün, wenn kein Job rot ist (übersprungene Jobs zählen als ok).
+  # Neue Jobs gehören in needs.
+  alles-gruen:
+    if: always()
+    needs: [changes, firmware, infra, docs]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ergebnis der Jobs
+        run: |
+          echo '${{ toJSON(needs) }}'
+          if ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}; then
+            echo "::error::Mindestens ein Job ist rot"; exit 1
+          fi

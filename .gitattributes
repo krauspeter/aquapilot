@@ -1,0 +1,16 @@
+* text=auto eol=lf
+# Bilder und Binärdateien
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+# FreeCAD (ZIP-Container) und Exporte
+*.FCStd binary
+*.stl binary
+*.3mf binary
+*.step text
+*.stp text
+# KiCad-Dateien sind Text und lassen sich diffen
+*.kicad_sch text
+*.kicad_pcb text
+*.kicad_pro text

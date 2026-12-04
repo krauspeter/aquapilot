@@ -1,0 +1,33 @@
+# Lokale Prüfungen wie in der CI (.github/workflows/ci.yml).
+# Einmalig einrichten (PC):  pip install pre-commit  &&  pre-commit install
+# - beim Commit: schnelle Checks (Sekunden)
+# - beim Push:   native Firmware-Tests, falls PlatformIO installiert ist
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: check-yaml
+        args: [--unsafe]   # HA-YAML nutzt eigene Tags wie !secret
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v19.1.7
+    hooks:
+      - id: clang-format
+        files: ^firmware/.*\.(h|cpp)$
+
+  - repo: local
+    hooks:
+      - id: firmware-tests
+        name: firmware · native tests (falls PlatformIO installiert)
+        entry: bash -c 'if command -v pio >/dev/null 2>&1; then cd firmware && pio test -e native; else echo "PlatformIO fehlt – Firmware-Tests laufen nur in der CI"; fi'
+        language: system
+        files: ^firmware/
+        pass_filenames: false
+        stages: [pre-push]

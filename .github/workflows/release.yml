@@ -1,0 +1,76 @@
+name: Release
+
+# Ein Release ist ein normaler PR, den scripts/release.sh vorbereitet: Er setzt die Version in
+# firmware/include/version.h und macht aus „Unreleased“ im CHANGELOG.md den Abschnitt der Version.
+# Nach dem Merge in main baut dieser Workflow die Firmware, setzt das Tag vX.Y.Z und legt den
+# GitHub-Release mit firmware.bin/.hex und dem Changelog-Abschnitt an. Gibt es den Tag schon,
+# passiert nichts.
+on:
+  push:
+    branches: [main]
+    paths: [firmware/include/version.h]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version lesen
+        id: version
+        run: |
+          bash scripts/check-version.sh
+          version=$(sed -n 's/^#define AQUAPILOT_VERSION "\(.*\)"$/\1/p' firmware/include/version.h)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          case "$version" in *-*) pre=true ;; *) pre=false ;; esac
+          echo "prerelease=$pre" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif ! grep -q "^## \[$version\]" CHANGELOG.md; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::CHANGELOG.md hat keinen Abschnitt [$version], kein Release"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.version.outputs.skip == 'false'
+        with: { python-version: '3.12' }
+
+      - name: Firmware bauen
+        if: steps.version.outputs.skip == 'false'
+        working-directory: firmware
+        run: |
+          pip install platformio
+          cp include/secrets.example.h include/secrets.h
+          pio run -e uno_r4_wifi
+          v=${{ steps.version.outputs.version }}
+          cp .pio/build/uno_r4_wifi/firmware.bin "../aquapilot-$v-uno_r4_wifi.bin"
+          cp .pio/build/uno_r4_wifi/firmware.hex "../aquapilot-$v-uno_r4_wifi.hex"
+
+      - name: Tag und GitHub-Release
+        if: steps.version.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { f = 1; next }
+            f && /^## \[/ { exit }
+            f { print }
+          ' CHANGELOG.md > notes.md
+          printf '\n---\nFirmware ohne WLAN-Zugangsdaten (Platzhalter). Für den Betrieb selbst bauen, siehe TESTEN.md.\n' >> notes.md
+          git tag "v$VERSION" "$GITHUB_SHA"
+          git push origin "v$VERSION"
+          flags=(--title "v$VERSION" --notes-file notes.md --verify-tag)
+          [ "$PRERELEASE" = true ] && flags+=(--prerelease) || flags+=(--latest)
+          gh release create "v$VERSION" "${flags[@]}" aquapilot-"$VERSION"-uno_r4_wifi.*

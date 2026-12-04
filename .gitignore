@@ -1,0 +1,21 @@
+# PlatformIO
+.pio/
+.vscode/
+firmware/include/secrets.h
+
+# Heimserver
+infra/.env
+infra/mosquitto/passwd
+infra/data/
+
+# FreeCAD / KiCad Sicherungen
+*.FCBak
+*.FCStd1
+hardware/kicad/**/*-backups/
+hardware/kicad/**/fp-info-cache
+hardware/kicad/**/*.lck
+
+# System
+.DS_Store
+Thumbs.db
+*.log

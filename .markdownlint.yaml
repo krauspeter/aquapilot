@@ -1,0 +1,8 @@
+# Deutsche Doku mit langen Zeilen und Tabellen
+default: true
+MD013: false   # Zeilenlänge
+MD033: false   # HTML (z. B. <br/> in Mermaid)
+MD041: false   # erste Zeile muss nicht H1 sein (Vorlagen)
+MD029: false   # Fragen sind über Abschnitte hinweg durchnummeriert (1–100)
+MD024:
+  siblings_only: true

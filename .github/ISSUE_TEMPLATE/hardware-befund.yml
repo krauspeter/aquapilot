@@ -1,0 +1,36 @@
+name: Hardware-Befund
+description: Beobachtung am Aufbau – Bauteil, Messwert, Fehlverhalten, Foto
+labels: [hardware]
+body:
+  - type: input
+    id: bauteil
+    attributes:
+      label: Bauteil / Baugruppe
+      placeholder: z. B. Feuchtesensor Zone 1, Pumpe, MOSFET-Modul, Gehäuse AP-M-001
+    validations: { required: true }
+  - type: textarea
+    id: beobachtung
+    attributes:
+      label: Was ist passiert?
+      description: Messwerte (Rohwert, Spannung, Strom), Dauer, Umgebung (Temperatur, Wasserstand)
+    validations: { required: true }
+  - type: textarea
+    id: erwartung
+    attributes:
+      label: Was hättest du erwartet?
+  - type: input
+    id: version
+    attributes:
+      label: Firmware-Version (aus dem Boot-Log oder Home Assistant)
+      placeholder: z. B. 0.1.0+a1b2c3d
+  - type: dropdown
+    id: risiko
+    attributes:
+      label: Wasser- oder Stromgefahr?
+      options: [Nein, "Ja – Überlauf/Leck möglich", "Ja – Überhitzung/Kurzschluss möglich"]
+    validations: { required: true }
+  - type: textarea
+    id: fotos
+    attributes:
+      label: Fotos
+      description: Hierher ziehen. Keine Fotos mit privaten Details (Personen, Adressen).

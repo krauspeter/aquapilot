@@ -1,0 +1,14 @@
+Copyright (c) 2026 Peter Kraus
+
+The hardware designs in `hardware/` and the mechanical designs in `mechanik/`
+of this repository are licensed under the CERN Open Hardware Licence
+Version 2 - Permissive (CERN-OHL-P-2.0).
+
+You may redistribute and modify this source and make products using it under
+the terms of the CERN-OHL-P v2 (https://ohwr.org/cern_ohl_p_v2.txt).
+
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING
+OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE.
+Please see the CERN-OHL-P v2 for applicable conditions.
+
+SPDX-License-Identifier: CERN-OHL-P-2.0
