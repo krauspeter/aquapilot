@@ -20,4 +20,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Not yet tested on real hardware.
 - Leak sensor input, push button with minimum press time, ToF fill level, SHT31 and LED matrix follow in phase 1c.
-- Mosquitto and Home Assistant are not part of this repo; they live in the separate `heimserver` repo, which does not exist yet.
+- Mosquitto and Home Assistant are not part of this repo; they live in the separate `heimserver` repo, where the AquaPilot package still has to be wired in.
