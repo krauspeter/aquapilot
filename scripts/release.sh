@@ -27,4 +27,4 @@ sed -i "s/^#define AQUAPILOT_VERSION \".*\"$/#define AQUAPILOT_VERSION \"$new\"/
 today=$(date +%Y-%m-%d)
 sed -i "s/^## \[Unreleased\]$/## [Unreleased]\n\n## [$new] - $today/" CHANGELOG.md
 bash scripts/check-version.sh
-echo "Fertig. Jetzt committen und PR „chore: release v$new“ anlegen."
+echo "Fertig. Jetzt committen und PR 'chore: release v$new' anlegen."
