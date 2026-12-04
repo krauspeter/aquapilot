@@ -12,16 +12,16 @@
 | AP-2 | Firmware-Gerüst: Kernlogik, Adapter, 41 native Tests, Build, `pio check` | erledigt |
 | AP-3 | HA-Paket (`infra/ha/`), MQTT-Vertrag | erledigt |
 | AP-4 | Doku: Roadmap, Architektur, Sicherheit, ADRs, Verdrahtung, Einkaufsliste | erledigt |
-| AP-5 | GitHub-Repo öffentlich, Branch-Schutz mit `alles-gruen`, Auto-Merge | offen (nach Peters Ja) |
+| AP-5 | GitHub-Repo öffentlich, Branch-Schutz mit `alles-gruen`, Auto-Merge | erledigt |
 | AP-6 | Hardware-Abgleich per Foto (`/hardware`), Bestellung | offen |
-| AP-7 | Repo `heimserver` (Mosquitto, HA, WireGuard, Backup) anlegen | offen, eigenes Vorhaben |
+| AP-7 | AquaPilot im bestehenden Repo `heimserver` einbinden (Mosquitto-Benutzer `ap1`, ACL, HA-Paket, Dashboard) | Repo erledigt (heimserver#5), Schritte auf dem Server offen |
 
 ## Checkliste Gate
 
 - [x] `pio test -e native` grün (41 Tests, lokal mit Zig als Compiler)
 - [x] `pio run -e uno_r4_wifi` ohne Warnungen
 - [x] `pio check` ohne Befunde hoher Schwere
-- [ ] Erster CI-Lauf auf `main` grün
+- [x] Erster CI-Lauf auf `main` grün
 - [ ] Bestand abgeglichen, fehlende Teile bestellt
 
 ## Entscheidungen
@@ -30,3 +30,5 @@
 - 04.12.2026: Phase 1 in 1a/1b/1c geteilt, v0.1.0 erst nach dem 14-Tage-Test.
 - 04.12.2026: Grenzen 30 s, 500 ml/24 h, 10 min Pause, 30 min Anlaufsperre, Standard 50 ml / 30 min / 10 %.
 - 04.12.2026: `Limits.h` → `SafetyLimits.h`, weil Windows-Builds sonst `<limits.h>` verdecken.
+- 04.12.2026: Claude darf grüne PRs mergen, nur per Squash und mit Rückfrage (#7). Neue PRs bekommen gleich Auto-Merge.
+- 04.12.2026: Repo öffentlich, `main` geschützt (PR + `alles-gruen`), nur Squash-Merge.
