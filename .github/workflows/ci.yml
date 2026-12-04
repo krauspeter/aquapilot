@@ -51,7 +51,7 @@ jobs:
           pio run -e uno_r4_wifi
       - name: Statische Analyse (cppcheck)
         run: pio check -e uno_r4_wifi --skip-packages --fail-on-defect=high
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: firmware-uno_r4_wifi
           path: |
