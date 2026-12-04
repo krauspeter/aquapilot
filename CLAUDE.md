@@ -24,7 +24,7 @@ Peter ist Product Owner, Entwickler und Betreiber in einer Person, mit Hintergru
 ## Was nie passieren darf
 
 - **Keine Secrets** in Repo, Commits, Issues, PRs oder im Chat: WLAN-Passwort, MQTT-Passwörter, Home-Assistant-Token. Sie stehen nur in `firmware/include/secrets.h` (in `.gitignore`) und im Repo `heimserver` auf dem Heimserver. Peter trägt sie selbst ein.
-- **Nicht direkt auf `main` pushen und nie von Hand mergen** (`gh pr merge` ist gesperrt). Immer Branch → Pull Request → grüne CI (`alles-gruen`) → Auto-Merge.
+- **Nicht direkt auf `main` pushen.** Immer Branch → Pull Request → grüne CI (`alles-gruen`) → Merge. `main` ist geschützt. Neue PRs bekommen gleich beim Anlegen Auto-Merge (Squash). Nur wenn das nicht mehr geht (CI schon fertig) und Peter es möchte, merged Claude selbst: nur bei grünem `alles-gruen`, nur per Squash, jeder `gh pr merge` mit Rückfrage (seit 04.12.2026 in `.claude/settings.json` unter `ask`).
 - **Sicherheitsgrenzen nie aufweichen, ohne mit Peter zu sprechen:** `SafetyLimits.h`, die Sperrlogik in `Irrigation` und `settings::sanitize` schützen vor Überschwemmung und Trockenlauf. Eine Änderung daran braucht einen Test und einen Eintrag in [`docs/sicherheit.md`](docs/sicherheit.md).
 - **Die Pumpe ist beim Start immer aus.** Kein Code-Pfad darf sie vor `Irrigation::begin()` (und `DigitalPump::begin()` setzt den Pin zuerst auf LOW) einschalten.
 - **Nur Kleinspannung (5 V/12 V).** Keine Anleitungen mit 230 V am Gerät.
@@ -71,7 +71,7 @@ CI (`.github/workflows/ci.yml`): Der Job `changes` filtert nach Pfaden und prüf
 3. **CHANGELOG.md:** Eintrag unter `## [Unreleased]` (Added, Changed, Fixed, Known limitations), auf Englisch, mit `(#N)`.
 4. Commit auf Englisch mit Beschreibung.
 5. PR mit deutscher Beschreibung nach der Vorlage, inklusive „Hardware getestet?“.
-6. Auto-Merge einschalten. Ist die CI rot, Fehler beheben.
+6. Auto-Merge einschalten (Squash), solange die CI noch läuft. Ist die CI rot, Fehler beheben.
 
 ## Release
 
