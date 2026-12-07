@@ -173,7 +173,7 @@ Ein Tagesbudget in ml braucht die **Förderrate jeder Pumpe in ml/s**. Sie wird 
 ### Neue Anforderungen aus der Befragung
 
 1. **Pflanzendatenbank** (Phase 2): Art → Gießprofil als YAML/JSON im Repo, Zuordnung pro Zone. Unbekannte Art → GitHub-Issue (spätere Phase; **offen:** wer legt das Issue an, und mit welchem Token?).
-2. **Kaufberatung 3D-Drucker:** erledigt in [`docs/hardware/3d-drucker-kaufberatung.md`](../hardware/3d-drucker-kaufberatung.md). Am 04.12.2026 zurückgestellt: Bis zum Kauf liefert ein Druckdienst die Teile. Vorgemerkt sind P2S und X2D, gekauft wird erst bei einem der dort genannten Auslöser.
+2. **Kaufberatung 3D-Drucker:** erledigt in [`docs/hardware/3d-drucker-kaufberatung.md`](../hardware/3d-drucker-kaufberatung.md). Am 04.12.2026 zurückgestellt: Bis zum Kauf liefert ein Druckdienst die Teile. Vorgemerkt sind P2S und X2D, gekauft wird erst bei einem der dort genannten Auslöser. **Am 06.12.2026 entschieden:** Kauf des Bambu Lab X2D AMS Combo, auch für Projekte am Haus.
 3. **Werkzeugliste** (Phase 0): Ergänzung zu Lötkolben und Multimeter.
 4. **Vorzeigbares Gehäuse schon in Phase 1** (gedruckt, indoor).
 5. **Phase 1 wird größer:** zusätzlich ToF-Füllstand, Lecksensor, SHT31, LED-Matrix, Taster, Not-Aus, Gehäuse.

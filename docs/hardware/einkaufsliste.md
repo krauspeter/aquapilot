@@ -37,7 +37,26 @@ Stand: 04.12.2026. Budget Phase 1 ca. 150 €, Kauf bei Händlern in Deutschland
 
 ## Werkzeug
 
-Multimeter, Messschieber (gleich, für die Konstruktion), Lötstation, Abisolierzange, Schrumpfschlauch. Drucker später, siehe [Kaufberatung](3d-drucker-kaufberatung.md).
+Multimeter, Messschieber (gleich, für die Konstruktion), Lötstation, Abisolierzange, Schrumpfschlauch.
+
+## 3D-Drucker und Startpaket
+
+Entschieden am 06.12.2026: **Bambu Lab X2D AMS Combo**. Eigener Posten neben dem Budget von Phase 1, denn der Drucker ist auch für Projekte am Haus. Details, Begründung und Regeln für ASA im Wohnraum stehen in der [Kaufberatung](3d-drucker-kaufberatung.md) (Abschnitte 4 und 5).
+
+| # | Teil | Menge | Hinweis | ca. € |
+| --- | --- | --- | --- | --- |
+| 30 | Bambu Lab X2D AMS Combo (X2D + AMS 2 Pro) | 1 | Händlerpreise vergleichen, ohne Filament | 849–1.000 |
+| 31 | Hotend 0,4 mm, gehärteter Stahl (H2/P2/X2D) | 1 | Reserve | 20–40 |
+| 32 | Zweite Druckplatte PEI, texturiert | 1 | Lieferumfang prüfen | 35–50 |
+| 33 | Silikonhüllen, Düsenabstreifer, Klebestift | Satz | | 10–15 |
+| 34 | PLA (Bambu PLA Basic) | 2 × 1 kg | Lernen, Prototypen | 40–50 |
+| 35 | PETG (Bambu PETG HF), schwarz | 1 kg | AquaPilot Phase 1 | 20–25 |
+| 36 | Gewindeeinsätze M3 + Einpressspitze | Satz | ersetzt #25 | 10–15 |
+| 37 | Isopropanol, Spachtel, Seitenschneider, Entgrater | Satz | | 10–15 |
+| 38 | Luftdichte Box, Trockenmittel, Hygrometer | 1 | Spulen außerhalb des AMS | 20–30 |
+| 39 | ASA, schwarz | 1 kg | später, Teile für draußen | 25–30 |
+| 40 | TPU 95A | 0,5–1 kg | später, Dichtungen | 25–35 |
+| 41 | Rauchmelder, Luftsensor PM2.5/VOC | je 1 | später, Raum des Druckers | 40–85 |
 
 ## Phase 2+
 

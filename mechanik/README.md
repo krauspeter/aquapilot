@@ -21,7 +21,7 @@ Konstruktion mit FreeCAD ([ADR-0008](../docs/adr/0008-freecad-mechanik.md)). Hin
 
 ## Druck
 
-Vorerst über einen Druckdienst ([Kaufberatung Drucker](../docs/hardware/3d-drucker-kaufberatung.md)). Richtwerte: PETG, 0,2 mm Schicht, 4 Wände, 25 % Gyroid. Schraubverbindungen mit Gewindeeinsätzen M3. Innen PETG, außen ASA, PLA nicht dauerhaft nass.
+Bambu Lab X2D (Kauf am 06.12.2026 entschieden), bis zur Lieferung über einen Druckdienst ([Kaufberatung Drucker](../docs/hardware/3d-drucker-kaufberatung.md)). ASA im Wohnraum nur nach den Regeln in Abschnitt 4 der Kaufberatung. Richtwerte: PETG, 0,2 mm Schicht, 4 Wände, 25 % Gyroid. Schraubverbindungen mit Gewindeeinsätzen M3. Innen PETG, außen ASA, PLA nicht dauerhaft nass.
 
 ## Revisionsverlauf
 
