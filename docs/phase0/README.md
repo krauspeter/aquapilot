@@ -32,3 +32,4 @@
 - 04.12.2026: `Limits.h` → `SafetyLimits.h`, weil Windows-Builds sonst `<limits.h>` verdecken.
 - 04.12.2026: Claude darf grüne PRs mergen, nur per Squash und mit Rückfrage (#7). Neue PRs bekommen gleich Auto-Merge.
 - 04.12.2026: Repo öffentlich, `main` geschützt (PR + `alles-gruen`), nur Squash-Merge.
+- 06.12.2026: 3D-Drucker **Bambu Lab X2D AMS Combo** wird gekauft, auch für Projekte am Haus. Budget aus J94 bewusst überschritten. ASA im Wohnraum nur mit den Regeln aus der [Kaufberatung](../hardware/3d-drucker-kaufberatung.md#4--asa-im-wohnraum).

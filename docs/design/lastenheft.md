@@ -18,7 +18,7 @@ AquaPilot hält Zimmerpflanzen **zwei Wochen ohne Eingriff** zuverlässig feucht
 
 - 3–4 h/Woche, Ziel Indoor-MVP stabil bis Frühling 2027 (A9, A10)
 - Budget Phase 1 ca. 150 €, Gesamtprojekt ca. 500 € ohne Drucker, Kauf bei Händlern in Deutschland (J94, J95)
-- Kein 3D-Drucker vorhanden, vorerst Druckdienst ([Kaufberatung](../hardware/3d-drucker-kaufberatung.md))
+- Noch kein 3D-Drucker vorhanden, Kauf des Bambu Lab X2D AMS Combo am 06.12.2026 entschieden. Bis zur Lieferung Druckdienst ([Kaufberatung](../hardware/3d-drucker-kaufberatung.md))
 
 **Systemgrenze:**
 

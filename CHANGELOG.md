@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 41 native Unity tests (`test_irrigation`, `test_basics`, `test_mqtt`).
 - Home Assistant package (`infra/ha/`): push notifications for tank empty, leak, sensor fault, emergency stop and offline; dashboard draft.
 - Design drafts for phase 0.5, wiring for phase 1, shopping list, safety FMEA.
+- 3D printer decision: Bambu Lab X2D AMS Combo with starter kit (spare parts, filament, tools) in the shopping list, plus rules for printing ASA in a living space.
 
 ### Known limitations
 
