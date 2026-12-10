@@ -33,3 +33,4 @@
 - 04.12.2026: Claude darf grüne PRs mergen, nur per Squash und mit Rückfrage (#7). Neue PRs bekommen gleich Auto-Merge.
 - 04.12.2026: Repo öffentlich, `main` geschützt (PR + `alles-gruen`), nur Squash-Merge.
 - 06.12.2026: 3D-Drucker **Bambu Lab X2D AMS Combo** wird gekauft, auch für Projekte am Haus. Budget aus J94 bewusst überschritten. ASA im Wohnraum nur mit den Regeln aus der [Kaufberatung](../hardware/3d-drucker-kaufberatung.md#4--asa-im-wohnraum).
+- 10.12.2026: Versorgung mit **Steckernetzteil 12 V / 2 A**: 12 V an VIN des Uno R4 (braucht 6–24 V, 5 V an VIN reicht nicht), Step-down auf 5 V für die Pumpenschiene. Gleiche Versorgung wie später draußen (N-45 angepasst). Einkaufsliste nachgezogen: Step-down (#17), Schlauchschellen (#18), Qwiic-Kabel (#19), Druckdienst und doppelte Gewindeeinsätze entfallen.

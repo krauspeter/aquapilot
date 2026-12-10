@@ -6,8 +6,8 @@ Detail Phase 1: [hardware/verdrahtung.md](../../hardware/verdrahtung.md).
 
 | Phase | Versorgung | Ebenen |
 | --- | --- | --- |
-| 1–4 indoor | Steckernetzteil 5 V / 3 A (N-45) | 5 V Pumpen und Board, 3,3 V I²C (Qwiic) |
-| 5 Balkon | 12-V-Netzteil an der Außensteckdose | 12 V Ventil/Pumpe, Step-down 5 V für das Board |
+| 1–4 indoor | Steckernetzteil 12 V / 2 A (N-45, Entscheidung 10.12.2026) | 12 V an VIN des Uno, Step-down 5 V für die Pumpen, 3,3 V I²C (Qwiic) |
+| 5 Balkon | dasselbe 12-V-Netzteil an der Außensteckdose | 12 V Ventil/Pumpe direkt, Board an VIN, Step-down 5 V für Sensoren |
 | 5 Garten | Solar + Akku (LiFePO4 12 V) | wie Balkon, plus Laderegler und Deep Sleep (Board-ADR) |
 
 ## Strombudget Phase 1 (Schätzung, in G0.5 messen)
@@ -19,7 +19,7 @@ Detail Phase 1: [hardware/verdrahtung.md](../../hardware/verdrahtung.md).
 | Sensoren, ToF, SHT31 | < 30 mA | dauernd | |
 | Relais (ab 1c) | ca. 70 mA | nur im Fehlerfall angezogen? → klären | NC-Kontakt, damit Ruhe ohne Strom |
 
-Netzteil 3 A hat damit genug Reserve. Offener Punkt: Leck-Relais so verdrahten, dass es **im Normalbetrieb stromlos** ist und bei Leck öffnet (NC-Kontakt, Spule zieht bei Leck an) oder umgekehrt fail-safe (Spule dauernd angezogen, fällt bei Strom-/Steuerausfall ab). Entscheidung im Review.
+Am 12-V-Eingang fließen damit unter 0,5 A. Netzteil 2 A und Step-down 3 A haben genug Reserve. Offener Punkt: Leck-Relais so verdrahten, dass es **im Normalbetrieb stromlos** ist und bei Leck öffnet (NC-Kontakt, Spule zieht bei Leck an) oder umgekehrt fail-safe (Spule dauernd angezogen, fällt bei Strom-/Steuerausfall ab). Entscheidung im Review.
 
 ## Schnittstellen-Reserve
 

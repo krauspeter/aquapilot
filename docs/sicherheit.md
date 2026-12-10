@@ -40,6 +40,7 @@ S = Schwere, A = Auftreten, E = Entdeckung (je 1–5, 5 = schlecht). RPZ = S × 
 | 11 | Leck am Schlauch | Wasser auf dem Boden | Schlauch rutscht ab | Schlauchklemmen, Auffangschale, ab 1c Lecksensor + Relais, Leck bleibt bis Quittung gesperrt | 4 | 2 | 3 | 24 |
 | 12 | Kind drückt Taster oder öffnet Tank | Wasser, Verschlucken | Erreichbar | Mindest-Drückzeit, Montage ≥ 1,20 m, Tank verschraubt (N-11 bis N-14) | 4 | 2 | 2 | 16 |
 | 13 | Falsche Förderrate eingemessen | Zu viel Wasser je Portion | Bedienfehler | Bereich 0,5–100 ml/s, Budget in ml begrenzt trotzdem über Laufzeit | 3 | 2 | 3 | 18 |
+| 14 | Step-down liefert 12 V statt 5 V | Pumpe überlastet, ≈ 11 V an D2/D3 | Trimmer verstellt, Modul defekt | Vor dem Anschluss ohne Last messen, Trimmer sichern, Sicherung 1 A im 12-V-Eingang, Spannung bei TC-003 prüfen | 3 | 2 | 2 | 12 |
 
 Höchste RPZ: #4 (Sensor dauerhaft trocken). In Phase 2 senkt der Durchflusssensor E; in Phase 3 hilft eine Trendprüfung (Feuchte steigt nach dem Gießen nicht).
 
@@ -52,3 +53,4 @@ Software allein reicht nicht. Die Fälle #2 und #3 beherrscht nur die Hardware (
 | Datum | Änderung | Test |
 | --- | --- | --- |
 | 04.12.2026 | Erste Fassung, Grenzen aus dem Lastenheft | 41 native Tests |
+| 10.12.2026 | Versorgung 12 V mit Step-down auf 5 V, Fehlerfall #14 ergänzt; Grenzen der Software unverändert | keine Änderung an der Firmware |
