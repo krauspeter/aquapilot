@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Design drafts for phase 0.5, wiring for phase 1, shopping list, safety FMEA.
 - 3D printer decision: Bambu Lab X2D AMS Combo with starter kit (spare parts, filament, tools) in the shopping list, plus rules for printing ASA in a living space.
 
+### Changed
+
+- Power supply: 12 V / 2 A wall adapter feeding the Uno R4 via VIN (needs 6–24 V) plus a 12 V → 5 V step-down for the pump rail, instead of 5 V / 3 A. Shopping list, wiring, electrics draft, requirement N-45 and FMEA updated; shopping list adds hose clamps and Qwiic cables and drops the print service (#11).
+
 ### Known limitations
 
 - Not yet tested on real hardware.

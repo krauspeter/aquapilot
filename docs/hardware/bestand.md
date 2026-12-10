@@ -25,7 +25,7 @@ Den Inhalt der Arduino-Kits nennt das Datenblatt des Herstellers. Was dort nicht
 | 7 | – | – | **fehlt** | Schwimmerschalter, Öffner bei leerem Tank | – |
 | 8 | Relaismodul 1 Kanal (Funduino „Relaiskarte“) | 1 | **vorhanden**, 1 von 2 | Reicht für 1a, falls der Schwimmer den Anlaufstrom nicht verträgt. Das zweite kommt ab 1c (Leck-Relais). **Prüfen:** Spule 5 V, Schaltleistung ≥ 2 A. | Funduino-Liste |
 | 9 | – | – | **fehlt** | Not-Aus-Schalter, rastend, Öffner | – |
-| 10 | – | – | **fehlt** | Netzteil 5 V / 3 A, DC-Buchse, Sicherung 2 A mit Halter. Die 9-V-Batterieclips sind dafür nicht geeignet. | – |
+| 10 | – | – | **fehlt** | Netzteil 12 V / 2 A, DC-Buchse, Sicherung 1 A träge mit Halter, Step-down 12 V → 5 V (#17, Entscheidung 10.12.2026). Die 9-V-Batterieclips sind dafür nicht geeignet. | – |
 | 11 | Widerstände 100, 200, 330 Ω, 1 kΩ, 10 kΩ, je 20 (Funduino), dazu das Sortiment im Starter Kit | Satz | **teilweise** | Ersatz siehe unten: 200 Ω statt 220 Ω, Teiler 1 kΩ/10 kΩ statt 2,2 kΩ/22 kΩ, 10 kΩ statt 100 kΩ am Gate. **Elko 470 µF/16 V fehlt.** | Funduino-Liste |
 | 12–15 | – | – | **fehlt** | Tank, Rückschlagventil, Siebschutz, Auffangschale | – |
 | 16 | Breadboard und Kabel (Funduino: 65 Stecker-Stecker, 10 weitere; Starter Kit: Breadboard mit Kabeln) | 2 Sätze | **vorhanden** | **Wago 221 fehlen** (für Netzteil und Pumpenschiene, nicht übers Breadboard führen) | beide |
@@ -62,7 +62,7 @@ Den Inhalt der Arduino-Kits nennt das Datenblatt des Herstellers. Was dort nicht
 
 ## Fehlt noch
 
-**Phase 1a (Bestellvorschlag, ca. 80–90 €):**
+**Phase 1a (Bestellvorschlag, ca. 90–100 €):**
 
 | # | Teil | Menge | ca. € |
 | --- | --- | --- | --- |
@@ -72,18 +72,21 @@ Den Inhalt der Arduino-Kits nennt das Datenblatt des Herstellers. Was dort nicht
 | 5 | Logic-Level-MOSFET-Modul (AO3400 oder IRLZ44N) | 2 | 5 |
 | 7 | Schwimmerschalter, Öffner bei leerem Tank | 1 | 5 |
 | 9 | Not-Aus-Schalter, rastend, Öffner | 1 | 8 |
-| 10 | Netzteil 5 V / 3 A, DC-Buchse, Sicherung 2 A mit Halter | 1 | 12 |
+| 10 | Netzteil 12 V / 2 A, DC-Buchse, Sicherung 1 A träge mit Halter | 1 | 12 |
 | 11 | Elko 470 µF/16 V | 2 | 2 |
 | 12–15 | Tank, Rückschlagventil, Siebschutz, Auffangschale | je 1 | 20 |
 | 16 | Wago 221 (Sortiment) | 1 | 6 |
+| 17 | Step-down-Modul 12 V → 5 V, ≥ 3 A, einstellbar | 2 | 6 |
+| 18 | Schlauchschellen | Satz | 3 |
 
-**Sensoren für Phase 1c, gleich mitbestellen (Entscheidung 06.12.2026, ca. 22 €):** Die Sensoren aus den Kits werden nicht weiter geprüft. Gekauft wird, was im Lastenheft steht.
+**Sensoren für Phase 1c, gleich mitbestellen (Entscheidung 06.12.2026, ca. 25 €):** Die Sensoren aus den Kits werden nicht weiter geprüft. Gekauft wird, was im Lastenheft steht.
 
 | # | Teil | Menge | ca. € |
 | --- | --- | --- | --- |
 | 20 | ToF-Sensor VL53L0X (oder VL53L1X), Qwiic | 1 | 8 |
 | 21 | Lecksensor-Modul mit Digitalausgang | 2 | 4 |
 | 22 | SHT31-Modul, Qwiic | 1 | 10 |
+| 19 | Qwiic-Kabel, falls keines beiliegt | 2 | 3 |
 
 Für die Qwiic-Sensoren ein **Qwiic-Kabel** mitbestellen, falls keines beiliegt. Der Uno R4 WiFi hat eine Qwiic-Buchse (3,3 V).
 

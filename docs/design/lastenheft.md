@@ -167,7 +167,7 @@ flowchart LR
 | N-42 | **Vorzeigbares Gehäuse** indoor ab Phase 1, gedruckt in PETG über einen Druckdienst. **Einbaurahmen-Prinzip** (04.12.2026): Die Elektronik sitzt auf einer gedruckten Montageplatte, die ins Indoor-Gehäuse und in eine gekaufte IP65-Dose für draußen passt. Das Design zeigt sich indoor in der Frontblende. | S | 1c | I87, J97 |
 | N-43 | **Nur gut verfügbare Bauteile mit Datenblatt.** Teile werden gekauft (Pumpen, Sensoren, Tank), gedruckt werden nur Halter, Tropfer und Gehäuse. | M | alle | J97, J98 |
 | N-44 | **Nachbaubar:** Bauanleitung, Verdrahtung, Schaltplan, Teileliste, FreeCAD-Dateien mit STEP/STL und ein Bauprotokoll mit Fotos liegen im Repo. | M | alle | A7, J99 |
-| N-45 | **Stromversorgung indoor** über ein Steckernetzteil 5 V/3 A. | M | 1a | I81 |
+| N-45 | **Stromversorgung indoor** über ein Steckernetzteil 12 V/2 A: 12 V an VIN des Uno R4 (zulässig 6–24 V), Step-down auf 5 V für die Pumpen. Geändert am 10.12.2026, vorher 5 V/3 A (5 V an VIN reicht nicht). | M | 1a | I81 |
 
 ### 4.5 Software-Qualität und Sicherheit im Netz
 

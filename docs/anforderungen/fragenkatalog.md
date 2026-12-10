@@ -120,7 +120,7 @@ Ganz unten stehen die [Zusammenfassung](#zusammenfassung-und-folgen), die neuen 
 
 ## I · Elektrik, Energie und Mechanik
 
-81. ⭐ Stromversorgung indoor? → **Steckernetzteil 5 V/3 A.**
+81. ⭐ Stromversorgung indoor? → **Steckernetzteil 5 V/3 A.** Geändert am 10.12.2026: 12 V/2 A mit Step-down, siehe N-45.
 82. Spannungen? → **Nur Kleinspannung:** 5 V indoor, 12 V für Ventile und Outdoor.
 83. Stromverbrauch? → **Indoor egal.**
 84. Aufbau? → **Phase 1 Breadboard, Phase 2 Lochraster, Phase 4 eigene Platine.**
