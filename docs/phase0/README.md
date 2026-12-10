@@ -14,7 +14,7 @@
 | AP-4 | Doku: Roadmap, Architektur, Sicherheit, ADRs, Verdrahtung, Einkaufsliste | erledigt |
 | AP-5 | GitHub-Repo öffentlich, Branch-Schutz mit `alles-gruen`, Auto-Merge | erledigt |
 | AP-6 | Hardware-Abgleich per Foto (`/hardware`), Bestellung | offen |
-| AP-7 | AquaPilot im bestehenden Repo `heimserver` einbinden (Mosquitto-Benutzer `ap1`, ACL, HA-Paket, Dashboard) | Repo erledigt (heimserver#5), Schritte auf dem Server offen |
+| AP-7 | AquaPilot im bestehenden Repo `heimserver` einbinden (Mosquitto-Benutzer `ap1`, ACL, HA-Paket, Dashboard) | Repo erledigt (heimserver#5), Schritte auf dem Server offen ([Anleitung](heimserver-anleitung.md)) |
 
 ## Checkliste Gate
 

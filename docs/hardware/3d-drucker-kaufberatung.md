@@ -88,7 +88,7 @@ Etwa die Hälfte der geplanten Projekte (Abschnitt 1b) braucht Teile, die drauß
 - [ ] **ASA-Drucke bündeln** und starten, wenn niemand im Raum ist.
 - [ ] **Filter nach Herstellerangabe wechseln.** Bei viel ASA früher, Zeitpunkt in Home Assistant oder im Kalender vormerken.
 - [ ] **Messen statt raten:** Ein Luftsensor für PM2.5 und VOC in Home Assistant zeigt, ob das Lüften reicht. Das ist auch ein schönes eigenes Projekt.
-- [ ] **Rauchmelder** im Raum des Druckers. Die ersten Drucke nicht unbeaufsichtigt laufen lassen, vor allem nicht über Nacht.
+- [x] **Rauchmelder** im Raum des Druckers (vorhanden, 09.12.2026). Die ersten Drucke nicht unbeaufsichtigt laufen lassen, vor allem nicht über Nacht.
 
 ### Tipps für saubere ASA-Teile
 
@@ -136,7 +136,7 @@ Preise sind grob, Stand Dezember 2026. Filament nach Bedarf nachkaufen und nicht
 | W2 | Gewindeeinsätze M3 (Sortiment) + Einpressspitze für den Lötkolben | Schraubbare Gehäuse | 10–15 |
 | W3 | Isopropanol, Spachtel, Seitenschneider, Entgrater | Druckbett reinigen, Teile nachbearbeiten | 10–15 |
 | W4 | Luftdichte Box + Trockenmittel + Hygrometer | Spulen lagern, die nicht im AMS stecken | 20–30 |
-| W5 | Rauchmelder | Raum des Druckers (Abschnitt 4) | 15–25 |
+| W5 | Rauchmelder (entfällt, im Zimmer vorhanden) | Raum des Druckers (Abschnitt 4) | 0 |
 | W6 | Luftsensor PM2.5/VOC für Home Assistant (z. B. fertiges Modul oder ESP32 + Sensor) | Abschnitt 4: Kontrolle beim ASA-Druck | 25–60 |
 
 **Summe Startpaket:** ca. 1.150–1.500 € mit Drucker, ca. 300–500 € ohne. F3–F5, W5 und W6 können auch später kommen.
@@ -147,7 +147,7 @@ Preise sind grob, Stand Dezember 2026. Filament nach Bedarf nachkaufen und nicht
 
 - **Wohnraum/Büro** (Entscheidung 06.12.2026), **nicht** Schlaf- oder Kinderzimmer. Drucke laufen Stunden und sind hörbar.
 - Bei ASA die Regeln aus Abschnitt 4. PETG und PLA sind unkritisch.
-- Fester, schwingungsarmer Tisch, ca. 50 × 50 cm plus Platz für das AMS. Stromanschluss über eine Steckdosenleiste mit Schalter.
+- Fester, schwingungsarmer Tisch, ca. 50 × 50 cm plus Platz für das AMS. Stromanschluss über eine Steckdosenleiste mit Schalter. Entscheidung 07.12.2026: IKEA BROR 110 × 55 cm, an der Wand verschraubt, Drucker auf Betonplatte ([Bestellplan](bestellplan.md#trägt-die-bror-den-drucker)).
 - Fenster in der Nähe zum Lüften.
 - Vom WLAN aus erreichbar. LAN-Modus ohne Cloud reicht, um vom PC zu drucken. Home Assistant per Integration im LAN-Modus.
 
@@ -160,7 +160,7 @@ Preise sind grob, Stand Dezember 2026. Filament nach Bedarf nachkaufen und nicht
 
 - [ ] Preise für den X2D AMS Combo bei mehreren Händlern vergleichen (Bambu-Store EU und Händler in Deutschland). Lieferumfang prüfen: AMS 2 Pro, welche Druckplatte, welche Hotends.
 - [ ] Prüfen, ob gerade ein Nachfolgemodell angekündigt ist.
-- [ ] Bestellen: D1, E1–E4, F1–F2, W1–W4.
+- [ ] Bestellen: D1, E1–E4, F1–F2, W1–W4. Shops und Aufteilung im [Bestellplan](bestellplan.md).
 - [ ] Später nach Bedarf: F3 (ASA), F4 (TPU), F5, W5, W6.
 
 ### To-do: Nach der Lieferung

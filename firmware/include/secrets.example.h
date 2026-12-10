@@ -8,7 +8,9 @@
 #define WIFI_PASS "geheim"
 
 // Mosquitto auf dem Heimserver (Repo heimserver)
+// MQTT_HOST: am besten die feste IP des Heimservers (Hostnamen löst nicht jeder Router auf).
+// MQTT_USER muss zum Benutzer in heimserver/infra/mosquitto/acl passen: ap1.
 #define MQTT_HOST "heimserver"
 #define MQTT_PORT 1883
-#define MQTT_USER "aquapilot"
+#define MQTT_USER "ap1"
 #define MQTT_PASS "geheim"
