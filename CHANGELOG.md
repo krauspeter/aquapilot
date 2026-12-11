@@ -16,8 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Home Assistant package (`infra/ha/`): push notifications for tank empty, leak, sensor fault, emergency stop and offline; dashboard draft.
 - Design drafts for phase 0.5, wiring for phase 1, shopping list, safety FMEA.
 - 3D printer decision: Bambu Lab X2D AMS Combo with starter kit (spare parts, filament, tools) in the shopping list, plus rules for printing ASA in a living space.
-- Order plan for December 2026 (`docs/hardware/bestellplan.md`) with a combined shopping workbook, the orders placed on 09.12.2026 marked as bought, the peristaltic pump chosen over the submersible pump, and three design proposals with decisions for each side project NQ-0 to NQ-5 (`docs/nebenquests/`).
-- Phase 0 guide for setting up the home server (`docs/phase0/heimserver-anleitung.md`).
+- Order plan for December 2026 (`docs/hardware/bestellplan.md`) with a combined shopping workbook, the orders placed on 09.12.2026 marked as bought, the peristaltic pump chosen over the submersible pump, and three design proposals with decisions for each side project NQ-0 to NQ-5 (`docs/nebenquests/`) (#12).
+- Phase 0 guide for setting up the home server (`docs/phase0/heimserver-anleitung.md`) (#12).
 
 ### Changed
 
