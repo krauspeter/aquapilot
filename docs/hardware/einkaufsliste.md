@@ -1,6 +1,6 @@
 # Einkaufsliste
 
-Stand: 10.12.2026. Budget Phase 1 ca. 150 €, Kauf bei Händlern in Deutschland. Preise sind grobe Richtwerte. Was schon da ist, gleicht `/hardware` per Foto ab; Ergebnis in [bestand.md](bestand.md).
+Stand: 10.12.2026. Budget Phase 1 ca. 150 €, Kauf bei Händlern in Deutschland. Preise sind grobe Richtwerte. Was schon da ist, gleicht `/hardware` per Foto ab; Ergebnis in [bestand.md](bestand.md). Welcher Shop was liefert, steht im [Bestellplan](bestellplan.md).
 
 ## Phase 1a – Regelkreis (1 Zone)
 
